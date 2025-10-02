@@ -1,33 +1,62 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Run LangGraph Dev",
-      "type": "shell",
-      "command": "uv run langgraph dev --debug-port 5678 --allow-blocking",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "isBackground": true
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "DEBUG_PORT": "5678",
+            "SERVER_PORT": "8080",
+            "cwd": "${workspaceFolder}"
+        }
     },
-    {
-      "label": "Terminate LangGraph Dev",
-      "type": "shell",
-      "command": "${input:terminateCommand}",
-      "problemMatcher": []
-    }
-  ],
-  "inputs": [
-    {
-      "id": "terminateCommand",
-      "type": "command",
-      "command": "extension.commandvariable.os",
-      "args": {
-        "windows": "taskkill /F /IM uv.exe /T",
-        "linux": "pkill -f 'uv run langgraph dev' || true",
-        "osx": "pkill -f 'uv run langgraph dev' || true"
-      }
-    }
-  ]
+    "tasks": [
+        {
+            "label": "Configure Agent",
+            "type": "shell",
+            "command": "uv",
+            "args": [
+                "run",
+                "configure.py"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Run LangGraph Dev",
+            "type": "shell",
+            "command": "uv",
+            "args": [
+                "run",
+                "langgraph",
+                "dev",
+                "--port",
+                "$env:SERVER_PORT",
+                "--debug-port",
+                "$env:DEBUG_PORT",
+                "--allow-blocking",
+                "--wait-for-client"
+            ],
+            "problemMatcher": {
+                "owner": "custom",
+                "pattern": {
+                    "regexp": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d+Z \\[(error)\\s*\\] (.*)$",
+                    "message": 2
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".",
+                    "endsPattern": "Start the debugger to connect to the server."
+                }
+            },
+            "isBackground": true
+        },
+        {
+            "label": "Terminate LangGraph Dev",
+            "type": "shell",
+            "command": "uv",
+            "args": [
+                "run",
+                "terminate.py",
+                "$env:DEBUG_PORT"
+            ],
+            "problemMatcher": []
+        }
+    ]
 }

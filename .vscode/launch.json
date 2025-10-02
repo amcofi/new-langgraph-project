@@ -1,17 +1,17 @@
 {
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "Attach to LangGraph (5678)",
-      "type": "debugpy",
-      "request": "attach",
-      "connect": {
-        "host": "localhost",
-        "port": 5678
-      },
-      "justMyCode": true,
-      "preLaunchTask": "Run LangGraph Dev",
-      "postDebugTask": "Terminate LangGraph Dev"
-    }
-  ]
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach to LangGraph on port 5678",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5678
+            },
+            "justMyCode": true,
+            "preLaunchTask": "Run LangGraph Dev",
+            "postDebugTask": "Terminate LangGraph Dev"
+        }
+    ]
 }

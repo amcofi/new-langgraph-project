@@ -7,9 +7,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any, Dict, TypedDict
+from pedantic import BaseModel, Field
+from dotenv import load_dotenv
 
 from langgraph.graph import StateGraph
 from langgraph.runtime import Runtime
+
+
+load_dotenv()
 
 
 class Context(TypedDict):
@@ -23,14 +28,14 @@ class Context(TypedDict):
 
 
 @dataclass
-class State:
+class State(BaseModel):
     """Input state for the agent.
 
     Defines the initial structure of incoming data.
     See: https://langchain-ai.github.io/langgraph/concepts/low_level/#state
     """
 
-    changeme: str = "example"
+    changeme: str = Field(description="A field that can be changed", default="example")
 
 
 async def call_model(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:

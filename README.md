@@ -1,3 +1,25 @@
+# Agent Template
+This template is based on the [New LangGraph Project](https://github.com/langchain-ai/new-langgraph-project)
+
+
+## Getting Started
+
+1. Install [uv](https://github.com/astral-sh/uv) and [VS Code](https://code.visualstudio.com/).
+
+2. Install the extension [Command Variable](rioj7.command-variable)
+
+3. Create the virtual environment:
+
+```bash
+uv venv
+uv sync --group dev
+```
+
+4. Customize the template by running the `Configure Agent` task, or `configure.py`.
+
+Note that you may need to run `uv sync` after this.
+
+
 # New LangGraph Project
 
 [![CI](https://github.com/langchain-ai/new-langgraph-project/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/langchain-ai/new-langgraph-project/actions/workflows/unit-tests.yml)
