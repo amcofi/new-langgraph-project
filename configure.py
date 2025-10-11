@@ -14,11 +14,17 @@ import toml
 AGENT_PATH = os.path.dirname(os.path.abspath(__file__))
 
 
+def default_agent_name() -> str:
+    return os.path.basename(AGENT_PATH)
+
+
 def available_debug_port() -> int:
+    # TODO: Implement a real check for available ports
     return 5678
 
 
 def available_server_port() -> int:
+    # TODO: Implement a real check for available ports
     return 2024
 
 
@@ -138,7 +144,7 @@ def main():
         # Get user's name with a nice prompt
         name = Prompt.ask(
             "[bold green]Name of the agent[/bold green]",
-            default="new-agent"
+            default=default_agent_name()
         )
         description = Prompt.ask(
             "[bold green]Description of the agent[/bold green]",
